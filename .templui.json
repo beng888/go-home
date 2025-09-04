@@ -1,0 +1,7 @@
+{
+  "componentsDir": "ui/components",
+  "utilsDir": "internal/utils",
+  "moduleName": "github.com/beng888/go-home",
+  "jsDir": "assets/js",
+  "jsPublicPath": "/assets/js"
+}

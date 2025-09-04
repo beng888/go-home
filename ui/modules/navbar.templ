@@ -1,0 +1,52 @@
+
+package modules
+
+import (
+	"github.com/beng888/go-home/internal/context"
+	"github.com/beng888/go-home/ui/components/icon"
+	"github.com/beng888/go-home/ui/components/popover"
+)
+
+templ Navbar() {
+	<nav class="py-1">
+		<div class="relative flex items-center justify-between px-6">
+			<div class="flex items-center">
+				<!-- @NavbarMobileMenu() -->
+				<a href="/" class="flex items-center gap-1.5">
+					@icon.ToggleLeft(icon.Props{Class: "w-6 h-6"})
+					<span class="text-xl">templ<span class="font-bold">UI</span></span>
+				</a>
+			</div>
+			<div class="flex items-center justify-center gap-1">
+				@ThemeSwitcher()
+				if context.User(ctx).ID != "" {
+					@popover.Trigger(popover.TriggerProps{
+						For:         "hover-popover",
+						TriggerType: popover.TriggerTypeHover,
+					}) {
+						if context.User(ctx).Picture != "" {
+							<img src={ context.User(ctx).Picture } alt="Profile" class="w-5 h-5 rounded-full"/>
+						} else {
+							👤
+						}
+					}
+					@popover.Content(popover.ContentProps{
+						ID:            "hover-popover",
+						HoverDelay:    300,
+						HoverOutDelay: 500,
+					}) {
+						<div class="flex flex-col items-end gap-2 p-4">
+							<div>{ context.User(ctx).Email }</div>
+							<div class="flex items-center gap-1 cursor-pointer" data-on-click="@get('/logout')">
+								Logout 
+								<span>
+									@icon.LogOut()
+								</span>
+							</div>
+						</div>
+					}
+				}
+			</div>
+		</div>
+	</nav>
+}
